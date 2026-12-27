@@ -3,7 +3,7 @@ services:
     name: twiggy-genie
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
@@ -13,5 +13,7 @@ services:
         value: production
       - key: DB_PATH
         value: /tmp/twiggy.db
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
       - key: GEMINI_API_KEY
         sync: false
